@@ -8,8 +8,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/kriserickson/ai-cli/internal/config"
-	"github.com/kriserickson/ai-cli/internal/history"
+	"github.com/loicalleyne/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/history"
 )
 
 var (

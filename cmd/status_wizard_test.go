@@ -11,8 +11,8 @@ import (
 
 	"github.com/AlecAivazis/survey/v2"
 
-	"github.com/kriserickson/ai-cli/internal/config"
-	"github.com/kriserickson/ai-cli/internal/llm"
+	"github.com/loicalleyne/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/llm"
 )
 
 func saveCmdConfig(t *testing.T, mutate func(*config.Config)) {

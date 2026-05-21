@@ -10,13 +10,13 @@ import (
 
 	"github.com/fatih/color"
 
-	"github.com/kriserickson/ai-cli/internal/config"
-	"github.com/kriserickson/ai-cli/internal/executor"
-	"github.com/kriserickson/ai-cli/internal/history"
-	"github.com/kriserickson/ai-cli/internal/llm"
-	"github.com/kriserickson/ai-cli/internal/memory"
-	"github.com/kriserickson/ai-cli/internal/shell"
-	"github.com/kriserickson/ai-cli/internal/tools"
+	"github.com/loicalleyne/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/executor"
+	"github.com/loicalleyne/ai-cli/internal/history"
+	"github.com/loicalleyne/ai-cli/internal/llm"
+	"github.com/loicalleyne/ai-cli/internal/memory"
+	"github.com/loicalleyne/ai-cli/internal/shell"
+	"github.com/loicalleyne/ai-cli/internal/tools"
 )
 
 var runnerStdinIsTTY = stdinIsTTY

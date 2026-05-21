@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kriserickson/ai-cli/internal/llm"
-	"github.com/kriserickson/ai-cli/internal/shell"
+	"github.com/loicalleyne/ai-cli/internal/llm"
+	"github.com/loicalleyne/ai-cli/internal/shell"
 )
 
 func testShellInfo() shell.Info {

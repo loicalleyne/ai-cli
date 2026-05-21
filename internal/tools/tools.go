@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kriserickson/ai-cli/internal/memory"
-	"github.com/kriserickson/ai-cli/internal/shell"
+	"github.com/loicalleyne/ai-cli/internal/memory"
+	"github.com/loicalleyne/ai-cli/internal/shell"
 )
 
 const (

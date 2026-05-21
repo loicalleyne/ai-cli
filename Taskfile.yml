@@ -36,7 +36,7 @@ tasks:
 
         mkdir -p "{{.DIST_DIR}}"
         go build \
-          -ldflags "-X github.com/kriserickson/ai-cli/cmd.Version=dev-$(date +%y%m%d%H%M%S)" \
+          -ldflags "-X github.com/loicalleyne/ai-cli/cmd.Version=dev-$(date +%y%m%d%H%M%S)" \
           -o "{{.BIN_PATH}}" \
           .
         echo "Built {{.BIN_PATH}}"
@@ -63,7 +63,7 @@ tasks:
           }
 
           \$dt = Get-Date -Format 'yyMMddHHmmss'
-          go build -ldflags \"-X github.com/kriserickson/ai-cli/cmd.Version=dev-\$dt\" -o '{{.BIN_PATH}}' .
+          go build -ldflags \"-X github.com/loicalleyne/ai-cli/cmd.Version=dev-\$dt\" -o '{{.BIN_PATH}}' .
           Write-Output 'Built {{.BIN_PATH}}'
         "
 

@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/kriserickson/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/config"
 )
 
 // Entry represents a single memory key-value pair.

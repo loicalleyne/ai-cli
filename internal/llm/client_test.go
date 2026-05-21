@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kriserickson/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/config"
 )
 
 func TestDebugWriter_Screen(t *testing.T) {

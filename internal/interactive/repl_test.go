@@ -3,7 +3,7 @@ package interactive
 import (
 	"testing"
 
-	"github.com/kriserickson/ai-cli/internal/runner"
+	"github.com/loicalleyne/ai-cli/internal/runner"
 )
 
 func TestPrintHelp(_ *testing.T) {

@@ -133,4 +133,4 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/kriserickson/ai-cli
+        - github.com/loicalleyne/ai-cli

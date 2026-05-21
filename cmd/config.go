@@ -9,7 +9,7 @@ import (
 	toml "github.com/pelletier/go-toml/v2"
 	"github.com/spf13/cobra"
 
-	"github.com/kriserickson/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/config"
 )
 
 // configKeys is the canonical list of settable/gettable config keys used for shell completion.

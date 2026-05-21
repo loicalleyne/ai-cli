@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kriserickson/ai-cli/internal/config"
-	"github.com/kriserickson/ai-cli/internal/executor"
-	"github.com/kriserickson/ai-cli/internal/llm"
-	"github.com/kriserickson/ai-cli/internal/shell"
+	"github.com/loicalleyne/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/executor"
+	"github.com/loicalleyne/ai-cli/internal/llm"
+	"github.com/loicalleyne/ai-cli/internal/shell"
 )
 
 func TestBuildRetryMessageIncludesRecentExecutionContext(t *testing.T) {

@@ -1,6 +1,6 @@
 package main
 
-import "github.com/kriserickson/ai-cli/cmd"
+import "github.com/loicalleyne/ai-cli/cmd"
 
 func main() {
 	cmd.Execute()

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kriserickson/ai-cli/internal/shell"
+	"github.com/loicalleyne/ai-cli/internal/shell"
 )
 
 func TestValidTool(t *testing.T) {

@@ -11,7 +11,7 @@ import (
 	"github.com/fatih/color"
 	"github.com/spf13/cobra"
 
-	"github.com/kriserickson/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/config"
 )
 
 func init() {

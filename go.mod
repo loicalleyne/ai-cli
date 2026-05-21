@@ -1,6 +1,6 @@
-module github.com/kriserickson/ai-cli
+module github.com/loicalleyne/ai-cli
 
-go 1.25.0
+go 1.26.3
 
 require (
 	github.com/AlecAivazis/survey/v2 v2.3.7

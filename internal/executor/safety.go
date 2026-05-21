@@ -3,8 +3,8 @@ package executor
 import (
 	"strings"
 
-	"github.com/kriserickson/ai-cli/internal/config"
-	"github.com/kriserickson/ai-cli/internal/llm"
+	"github.com/loicalleyne/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/llm"
 )
 
 // ShouldConfirm determines whether a command needs user confirmation before execution.

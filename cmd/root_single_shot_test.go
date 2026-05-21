@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kriserickson/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/config"
 )
 
 func saveRootConfig(t *testing.T, serverURL string) {

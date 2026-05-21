@@ -15,21 +15,21 @@ Always review and understand every command before you approve or run it. Treat g
 #### Homebrew (macOS and Linux)
 
 ```sh
-brew install kriserickson/tap/ai-cli
+brew install loicalleyne/tap/ai-cli
 ```
 
 
 #### Binary releases
 
-Download prebuilt binaries for macOS (signed and notarized), Linux, and Windows from the [latest release](https://github.com/kriserickson/ai-cli/releases/latest).
+Download prebuilt binaries for macOS (signed and notarized), Linux, and Windows from the [latest release](https://github.com/loicalleyne/ai-cli/releases/latest).
 
 On macOS or Linux, extract the archive, make it executable, and move it onto your `PATH`:
 
 ```sh
-VERSION=$(curl -s https://api.github.com/repos/kriserickson/ai-cli/releases/latest | grep '"tag_name"' | cut -d'"' -f4)
+VERSION=$(curl -s https://api.github.com/repos/loicalleyne/ai-cli/releases/latest | grep '"tag_name"' | cut -d'"' -f4)
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 ARCH=$(uname -m | sed 's/x86_64/amd64/')
-curl -LO "https://github.com/kriserickson/ai-cli/releases/download/${VERSION}/ai-${VERSION}-${OS}-${ARCH}.tar.gz"
+curl -LO "https://github.com/loicalleyne/ai-cli/releases/download/${VERSION}/ai-${VERSION}-${OS}-${ARCH}.tar.gz"
 tar -xzf "ai-${VERSION}-${OS}-${ARCH}.tar.gz"
 chmod +x ai
 sudo mv ai /usr/local/bin/ai
@@ -39,8 +39,8 @@ ai version
 On Windows (PowerShell), extract the zip and move `ai.exe` onto your `PATH`:
 
 ```powershell
-$VERSION = (Invoke-RestMethod "https://api.github.com/repos/kriserickson/ai-cli/releases/latest").tag_name
-Invoke-WebRequest -Uri "https://github.com/kriserickson/ai-cli/releases/download/${VERSION}/ai-${VERSION}-windows-amd64.zip" -OutFile "ai-${VERSION}-windows-amd64.zip"
+$VERSION = (Invoke-RestMethod "https://api.github.com/repos/loicalleyne/ai-cli/releases/latest").tag_name
+Invoke-WebRequest -Uri "https://github.com/loicalleyne/ai-cli/releases/download/${VERSION}/ai-${VERSION}-windows-amd64.zip" -OutFile "ai-${VERSION}-windows-amd64.zip"
 Expand-Archive -Path "ai-${VERSION}-windows-amd64.zip" -DestinationPath .\ai
 Move-Item .\ai\ai.exe "$env:USERPROFILE\go\bin\ai.exe" -Force
 ai.exe version

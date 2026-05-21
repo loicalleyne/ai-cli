@@ -12,10 +12,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kriserickson/ai-cli/internal/config"
-	"github.com/kriserickson/ai-cli/internal/interactive"
-	"github.com/kriserickson/ai-cli/internal/llm"
-	"github.com/kriserickson/ai-cli/internal/runner"
+	"github.com/loicalleyne/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/interactive"
+	"github.com/loicalleyne/ai-cli/internal/llm"
+	"github.com/loicalleyne/ai-cli/internal/runner"
 )
 
 func captureCmdOutput(t *testing.T, fn func()) string {

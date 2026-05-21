@@ -20,7 +20,7 @@ builds:
       - goos: windows
         goarch: arm64
     ldflags:
-      - -s -w -X github.com/kriserickson/ai-cli/cmd.Version={{ .Version }}
+      - -s -w -X github.com/loicalleyne/ai-cli/cmd.Version={{ .Version }}
     flags:
       - -trimpath
     hooks:

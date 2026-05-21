@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/kriserickson/ai-cli/internal/memory"
+	"github.com/loicalleyne/ai-cli/internal/memory"
 )
 
 func init() {

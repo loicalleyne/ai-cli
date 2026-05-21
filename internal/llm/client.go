@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kriserickson/ai-cli/internal/config"
+	"github.com/loicalleyne/ai-cli/internal/config"
 )
 
 type Client interface {

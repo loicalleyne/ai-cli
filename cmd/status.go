@@ -77,6 +77,8 @@ func runStatus(_ *cobra.Command, _ []string) error {
 		switch cfg.Provider.Default {
 		case config.ProviderOpenAI:
 			apiKey = cfg.Provider.OpenAI.APIKey
+		case config.ProviderGemini:
+			apiKey = cfg.Provider.Gemini.APIKey
 		case config.ProviderOpenRouter:
 			apiKey = cfg.Provider.OpenRouter.APIKey
 		}

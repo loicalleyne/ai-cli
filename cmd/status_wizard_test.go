@@ -144,6 +144,19 @@ func TestEnsureAPIKey_ExistingKeySkipsPrompt(t *testing.T) {
 				return ""
 			},
 		},
+		{
+			name:     "gemini existing key",
+			provider: config.ProviderGemini,
+			setup: func(cfg *config.Config) {
+				cfg.Provider.Gemini.APIKey = "sk-gemini-existing"
+			},
+			check: func(cfg *config.Config) string {
+				if cfg.Provider.Gemini.APIKey != "sk-gemini-existing" {
+					return "gemini key changed unexpectedly"
+				}
+				return ""
+			},
+		},
 	}
 
 	for _, tt := range tests {
@@ -216,6 +229,30 @@ func TestRunStatus_OpenAIWithAPIKey(t *testing.T) {
 	}
 	if !strings.Contains(out, "Model:    gpt-4o") {
 		t.Fatalf("expected Model: gpt-4o\n%s", out)
+	}
+}
+
+func TestRunStatus_GeminiWithAPIKey(t *testing.T) {
+	saveCmdConfig(t, func(cfg *config.Config) {
+		cfg.Provider.Default = config.ProviderGemini
+		cfg.Provider.Gemini.APIKey = "sk-status-gemini-123456"
+		cfg.Provider.Model = "gemini-2.5-pro"
+	})
+
+	out := captureStdout(t, func() {
+		if err := runStatus(nil, nil); err != nil {
+			t.Fatalf("runStatus() error: %v", err)
+		}
+	})
+
+	if !strings.Contains(out, "Provider: gemini") {
+		t.Fatalf("expected Provider: gemini\n%s", out)
+	}
+	if !strings.Contains(out, "Model:    gemini-2.5-pro") {
+		t.Fatalf("expected Model: gemini-2.5-pro\n%s", out)
+	}
+	if strings.Contains(out, "not set") {
+		t.Fatalf("runStatus output should show masked key, not 'not set'\n%s", out)
 	}
 }
 

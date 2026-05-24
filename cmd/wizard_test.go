@@ -19,6 +19,7 @@ func stubWizardHooks(t *testing.T) {
 	origFetchAI := wizardFetchOpenAIModels
 	origFetchOR := wizardFetchORModels
 	origFetchLocal := wizardFetchLocalModels
+	origFetchGemini := wizardFetchGeminiModels
 	origSave := wizardSaveConfig
 
 	t.Cleanup(func() {
@@ -26,6 +27,7 @@ func stubWizardHooks(t *testing.T) {
 		wizardFetchOpenAIModels = origFetchAI
 		wizardFetchORModels = origFetchOR
 		wizardFetchLocalModels = origFetchLocal
+		wizardFetchGeminiModels = origFetchGemini
 		wizardSaveConfig = origSave
 	})
 }
@@ -83,6 +85,8 @@ func TestPickProvider(t *testing.T) {
 	}{
 		{name: "openai", idx: 0, want: config.ProviderOpenAI},
 		{name: "openrouter", idx: 1, want: config.ProviderOpenRouter},
+		{name: "local", idx: 2, want: config.ProviderLocal},
+		{name: "gemini", idx: 3, want: config.ProviderGemini},
 		{name: "error", wantErr: true},
 	}
 
@@ -172,6 +176,16 @@ func TestEnsureAPIKey_MissingKeyPromptsAndSets(t *testing.T) {
 			check: func(cfg *config.Config) string {
 				if cfg.Provider.OpenRouter.APIKey != "sk-new-key" {
 					return fmt.Sprintf("OpenRouter key = %q", cfg.Provider.OpenRouter.APIKey)
+				}
+				return ""
+			},
+		},
+		{
+			name:     "gemini",
+			provider: config.ProviderGemini,
+			check: func(cfg *config.Config) string {
+				if cfg.Provider.Gemini.APIKey != "sk-new-key" {
+					return fmt.Sprintf("Gemini key = %q", cfg.Provider.Gemini.APIKey)
 				}
 				return ""
 			},
@@ -294,6 +308,32 @@ func TestPickModel_SuccessPaths(t *testing.T) {
 		}
 		if got != "llama3" {
 			t.Fatalf("pickModel() = %q, want %q", got, "llama3")
+		}
+	})
+	t.Run("gemini", func(t *testing.T) {
+		stubWizardHooks(t)
+		wizardFetchGeminiModels = func(baseURL, apiKey string) ([]llm.ModelInfo, error) {
+			if baseURL != "https://generativelanguage.googleapis.com/v1beta/openai" || apiKey != "sk-gemini" {
+				t.Fatalf("unexpected fetch args: %q %q", baseURL, apiKey)
+			}
+			return []llm.ModelInfo{
+				{ID: "gemini-2.0-flash", Name: "gemini-2.0-flash", Company: "Google"},
+				{ID: "gemini-2.5-pro", Name: "gemini-2.5-pro", Company: "Google"},
+			}, nil
+		}
+		wizardAskOne = func(_ survey.Prompt, response interface{}, _ ...survey.AskOpt) error {
+			*(response.(*int)) = 1
+			return nil
+		}
+
+		cfg := config.DefaultConfig()
+		cfg.Provider.Gemini.APIKey = "sk-gemini"
+		got, err := pickModel(cfg, config.ProviderGemini)
+		if err != nil {
+			t.Fatalf("pickModel() error = %v", err)
+		}
+		if got != "gemini-2.5-pro" {
+			t.Fatalf("pickModel() = %q, want %q", got, "gemini-2.5-pro")
 		}
 	})
 }

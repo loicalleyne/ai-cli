@@ -55,6 +55,9 @@ func NewClient(cfg *config.Config, debugOut io.Writer, debugMode string) (Client
 	case config.ProviderOpenAI:
 		baseURL = cfg.Provider.OpenAI.BaseURL
 		apiKey = cfg.Provider.OpenAI.APIKey
+	case config.ProviderGemini:
+		baseURL = cfg.Provider.Gemini.BaseURL
+		apiKey = cfg.Provider.Gemini.APIKey
 	case config.ProviderOpenRouter:
 		baseURL = cfg.Provider.OpenRouter.BaseURL
 		apiKey = cfg.Provider.OpenRouter.APIKey

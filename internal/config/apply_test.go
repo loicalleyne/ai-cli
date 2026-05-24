@@ -35,6 +35,7 @@ func TestApplyAction_SetProvider(t *testing.T) {
 	}{
 		{name: "openai", value: "openai", want: "openai"},
 		{name: "openrouter", value: "openrouter", want: "openrouter"},
+		{name: "gemini", value: "gemini", want: "gemini"},
 		{name: "invalid provider", value: "anthropic", wantErr: true},
 		{name: "empty string", value: "", wantErr: true},
 	}
@@ -99,6 +100,18 @@ func TestApplyAction_SetKey(t *testing.T) {
 			check: func(c *Config) string {
 				if c.Provider.Local.APIKey != "sk-test-local" {
 					return "Local APIKey not set via llm_key"
+				}
+				return ""
+			},
+		},
+		{
+			name:     "llm_key sets gemini when provider is gemini",
+			key:      "llm_key",
+			value:    "sk-test-gemini",
+			provider: ProviderGemini,
+			check: func(c *Config) string {
+				if c.Provider.Gemini.APIKey != "sk-test-gemini" {
+					return "Gemini APIKey not set via llm_key"
 				}
 				return ""
 			},

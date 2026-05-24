@@ -33,7 +33,7 @@ var configKeys = []string{
 
 // configKeyValues provides completion values for keys that have a fixed set of valid inputs.
 var configKeyValues = map[string][]string{
-	"provider":                    {config.ProviderOpenAI, config.ProviderOpenRouter, config.ProviderLocal},
+	"provider":                    {config.ProviderOpenAI, config.ProviderOpenRouter, config.ProviderLocal, config.ProviderGemini},
 	"always_confirm":              {"true", "false"},
 	"tool_calling":                {config.ToolCallingNever, config.ToolCallingAlwaysPrompt, config.ToolCallingDangerousPrompt, config.ToolCallingAlwaysAllow},
 	"debug":                       {config.DebugNone, config.DebugScreen, config.DebugFile},
@@ -130,6 +130,8 @@ func currentProviderDetail(cfg *config.Config) *config.ProviderDetail {
 		return &cfg.Provider.OpenAI
 	case config.ProviderLocal:
 		return &cfg.Provider.Local
+	case config.ProviderGemini:
+		return &cfg.Provider.Gemini
 	default: // openrouter (the default)
 		return &cfg.Provider.OpenRouter
 	}
@@ -177,8 +179,8 @@ func getConfigValue(cfg *config.Config, key string) (string, error) {
 func setConfigValue(cfg *config.Config, key, value string) error {
 	switch key {
 	case "provider", "default":
-		if value != config.ProviderOpenAI && value != config.ProviderOpenRouter && value != config.ProviderLocal {
-			return errors.New("provider must be 'openai', 'openrouter', or 'local'")
+		if value != config.ProviderOpenAI && value != config.ProviderOpenRouter && value != config.ProviderLocal && value != config.ProviderGemini {
+			return errors.New("provider must be 'openai', 'openrouter', 'local', or 'gemini'")
 		}
 		cfg.Provider.Default = value
 	case "model":

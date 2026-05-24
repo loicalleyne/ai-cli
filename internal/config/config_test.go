@@ -57,6 +57,9 @@ func TestDefaultConfig(t *testing.T) {
 	if cfg.Provider.OpenRouter.BaseURL != "https://openrouter.ai/api/v1" {
 		t.Errorf("openrouter base_url = %q", cfg.Provider.OpenRouter.BaseURL)
 	}
+	if cfg.Provider.Gemini.BaseURL != "https://generativelanguage.googleapis.com/v1beta/openai" {
+		t.Errorf("gemini base_url = %q", cfg.Provider.Gemini.BaseURL)
+	}
 }
 
 func TestRedactSecret(t *testing.T) {
@@ -82,6 +85,7 @@ func TestRedactedCopy(t *testing.T) {
 	cfg.Provider.OpenAI.APIKey = "sk-openai-secret"
 	cfg.Provider.OpenRouter.APIKey = "sk-openrouter-secret"
 	cfg.Provider.Local.APIKey = "local-secret"
+	cfg.Provider.Gemini.APIKey = "gemini-secret-key"
 
 	redacted := RedactedCopy(cfg)
 	if redacted.Provider.OpenAI.APIKey != RedactSecret("sk-openai-secret") {
@@ -92,6 +96,9 @@ func TestRedactedCopy(t *testing.T) {
 	}
 	if redacted.Provider.Local.APIKey != RedactSecret("local-secret") {
 		t.Fatalf("local key = %q", redacted.Provider.Local.APIKey)
+	}
+	if redacted.Provider.Gemini.APIKey != RedactSecret("gemini-secret-key") {
+		t.Fatalf("gemini key = %q", redacted.Provider.Gemini.APIKey)
 	}
 	if cfg.Provider.OpenAI.APIKey != "sk-openai-secret" {
 		t.Fatal("RedactedCopy should not mutate original config")

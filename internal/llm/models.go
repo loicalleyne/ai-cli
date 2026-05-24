@@ -121,6 +121,47 @@ func FetchOpenAIModels(baseURL, apiKey string) ([]ModelInfo, error) {
 	return models, nil
 }
 
+func FetchGeminiModels(baseURL, apiKey string) ([]ModelInfo, error) {
+	client := &http.Client{Timeout: 60 * time.Second}
+	req, err := http.NewRequestWithContext(context.Background(), "GET", strings.TrimRight(baseURL, "/")+"/models", http.NoBody)
+	if err != nil {
+		return nil, fmt.Errorf("create Gemini models request: %w", err)
+	}
+	req.Header.Set("Authorization", "Bearer "+apiKey)
+
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("fetch Gemini models: %w", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		body, _ := io.ReadAll(resp.Body)
+		return nil, fmt.Errorf("Gemini models API error (%d): %s", resp.StatusCode, string(body))
+	}
+
+	var ai openAIModelsResponse
+	if err := json.NewDecoder(resp.Body).Decode(&ai); err != nil {
+		return nil, fmt.Errorf("decode Gemini models: %w", err)
+	}
+
+	var geminiModels []openAIModelEntry
+	for _, m := range ai.Data {
+		if strings.Contains(m.ID, "gemini") {
+			geminiModels = append(geminiModels, m)
+		}
+	}
+	sort.Slice(geminiModels, func(i, j int) bool {
+		return geminiModels[i].ID < geminiModels[j].ID
+	})
+
+	models := make([]ModelInfo, 0, len(geminiModels))
+	for _, m := range geminiModels {
+		models = append(models, ModelInfo{ID: m.ID, Name: m.ID, Company: "Google"})
+	}
+	return models, nil
+}
+
 type ollamaTagsResponse struct {
 	Models []ollamaModelEntry `json:"models"`
 }

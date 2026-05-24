@@ -227,6 +227,28 @@ func TestRunDoctor_OpenRouterAPIKeyPresent(t *testing.T) {
 	}
 }
 
+func TestRunDoctor_GeminiAPIKeyPresent(t *testing.T) {
+	writeConfigForDoctor(t, func(cfg *config.Config) {
+		cfg.Provider.Default = config.ProviderGemini
+		cfg.Provider.Gemini.APIKey = "sk-gemini-test-doctor-1234"
+		cfg.Provider.Model = "gemini-2.5-pro"
+	})
+	t.Setenv("SHELL", "")
+
+	out := captureStdout(t, func() {
+		if err := runDoctor(nil, nil); err != nil {
+			t.Fatalf("runDoctor() error: %v", err)
+		}
+	})
+
+	if !strings.Contains(out, "gemini") {
+		t.Fatalf("runDoctor output should mention gemini\n%s", out)
+	}
+	if !strings.Contains(out, "All checks passed!") {
+		t.Fatalf("runDoctor output missing 'All checks passed!'\n%s", out)
+	}
+}
+
 func TestRunDoctor_WithWarnings(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("noglob check only runs on non-windows")

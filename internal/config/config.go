@@ -12,6 +12,7 @@ const (
 	ProviderOpenAI     = "openai"
 	ProviderOpenRouter = "openrouter"
 	ProviderLocal      = "local"
+	ProviderGemini     = "gemini"
 
 	DebugNone   = "none"
 	DebugScreen = "screen"
@@ -38,6 +39,7 @@ type ProviderConfig struct {
 	OpenAI     ProviderDetail `toml:"openai"`
 	OpenRouter ProviderDetail `toml:"openrouter"`
 	Local      ProviderDetail `toml:"local"`
+	Gemini     ProviderDetail `toml:"gemini"`
 }
 
 type ProviderDetail struct {
@@ -84,6 +86,9 @@ func DefaultConfig() *Config {
 			},
 			Local: ProviderDetail{
 				BaseURL: "http://localhost:11434/api/generate",
+			},
+			Gemini: ProviderDetail{
+				BaseURL: "https://generativelanguage.googleapis.com/v1beta/openai",
 			},
 		},
 		Safety: SafetyConfig{

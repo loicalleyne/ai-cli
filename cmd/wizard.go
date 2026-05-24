@@ -15,6 +15,7 @@ var (
 	wizardFetchOpenAIModels = llm.FetchOpenAIModels
 	wizardFetchORModels     = llm.FetchOpenRouterModels
 	wizardFetchLocalModels  = llm.FetchLocalModels
+	wizardFetchGeminiModels = llm.FetchGeminiModels
 	wizardSaveConfig        = config.Save
 )
 
@@ -35,7 +36,7 @@ func selectFromList(prompt string, options []string) (int, error) {
 }
 
 func pickProvider() (string, error) {
-	idx, err := selectFromList("Select a provider:", []string{"OpenAI", "OpenRouter", "Local"})
+	idx, err := selectFromList("Select a provider:", []string{"OpenAI", "OpenRouter", "Local", "Gemini"})
 	if err != nil {
 		return "", err
 	}
@@ -44,8 +45,10 @@ func pickProvider() (string, error) {
 		return config.ProviderOpenAI, nil
 	case 1:
 		return config.ProviderOpenRouter, nil
-	default:
+	case 2:
 		return config.ProviderLocal, nil
+	default:
+		return config.ProviderGemini, nil
 	}
 }
 
@@ -81,6 +84,8 @@ func ensureAPIKey(cfg *config.Config, provider string) error {
 	switch provider {
 	case config.ProviderOpenAI:
 		existing = cfg.Provider.OpenAI.APIKey
+	case config.ProviderGemini:
+		existing = cfg.Provider.Gemini.APIKey
 	case config.ProviderOpenRouter:
 		existing = cfg.Provider.OpenRouter.APIKey
 	}
@@ -94,6 +99,8 @@ func ensureAPIKey(cfg *config.Config, provider string) error {
 	switch provider {
 	case config.ProviderOpenAI:
 		cfg.Provider.OpenAI.APIKey = key
+	case config.ProviderGemini:
+		cfg.Provider.Gemini.APIKey = key
 	case config.ProviderOpenRouter:
 		cfg.Provider.OpenRouter.APIKey = key
 	}
@@ -169,6 +176,27 @@ func pickModel(cfg *config.Config, provider string) (string, error) {
 			modelNames[i] = m.Name
 		}
 		idx, err := selectFromList("Select a model:", modelNames)
+		if err != nil {
+			return "", err
+		}
+		return models[idx].ID, nil
+
+	case config.ProviderGemini:
+		baseURL := cfg.Provider.Gemini.BaseURL
+		apiKey := cfg.Provider.Gemini.APIKey
+		fmt.Println("Fetching available models from Gemini...")
+		models, err := wizardFetchGeminiModels(baseURL, apiKey)
+		if err != nil {
+			return "", fmt.Errorf("fetch models: %w", err)
+		}
+		if len(models) == 0 {
+			return "", errors.New("no Gemini models available")
+		}
+		modelIDs := make([]string, len(models))
+		for i, m := range models {
+			modelIDs[i] = m.ID
+		}
+		idx, err := selectFromList("Select a model:", modelIDs)
 		if err != nil {
 			return "", err
 		}
